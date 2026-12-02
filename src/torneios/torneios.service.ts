@@ -84,7 +84,7 @@ export class TorneiosService {
             order: { id: 'ASC' },
         });
 
-        return torneios.map((t) => TorneioDto.paraDto(t));
+        return torneios.map((t) => new TorneioDto(t));
     }
 
     async buscarResultadoTorneio(id: number): Promise<ResultadoTorneioDto>{
@@ -97,7 +97,7 @@ export class TorneiosService {
         await this.validarTitulo(tituloLimpo);
 
         const salvo = await this.repository.save({titulo: tituloLimpo});
-        return TorneioDto.paraDto(salvo);
+        return new TorneioDto(salvo);
     }
 
     async inscrever(idTorneio: number, idJogador: number): Promise<string>{
@@ -245,6 +245,5 @@ export class TorneiosService {
         await this.repository.update(torneio.id, {status: StatusTorneio.ENCERRADO, campeaoId});
     
         return this.montarFase(Fase.FINAL, [partidasJogada]);
-
     }
 }

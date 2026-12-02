@@ -46,12 +46,12 @@ export class JogadoresService {
         const jogadores = await this.repository.find({
             order: { id: 'ASC' }
         });
-        return jogadores.map((j) => JogadorCompletoDto.paraDto(j));
+        return jogadores.map((j) => new JogadorCompletoDto(j));
     } 
 
     async buscar(id: number): Promise<JogadorCompletoDto>{
         const jogador = await this.buscarJogador(id);
-        return JogadorCompletoDto.paraDto(jogador);
+        return new JogadorCompletoDto(jogador);
     }
 
     async cadastrar(dto: CadastraJogadorDto): Promise<JogadorCompletoDto>{
@@ -71,7 +71,7 @@ export class JogadoresService {
             deck: dto.deck,
         });
         
-        return JogadorCompletoDto.paraDto(salvo);
+        return new JogadorCompletoDto(salvo);
     }
 
     async atualizar(id: number, dto: AtualizaJogadorDto): Promise<JogadorCompletoDto>{
@@ -100,6 +100,6 @@ export class JogadoresService {
         }
 
         const salvo = await this.repository.save(jogador);
-        return JogadorCompletoDto.paraDto(salvo);
+        return new JogadorCompletoDto(salvo);
     }    
 }

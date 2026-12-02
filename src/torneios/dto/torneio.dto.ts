@@ -9,12 +9,10 @@ export class TorneioDto{
     titulo: string;
     status: StatusTorneio;
 
-    static paraDto(torneio: Torneio):TorneioDto {
-        return{
-        id: torneio.id,
-        titulo: torneio.titulo,
-        status: torneio.status
-        };
+    constructor(torneio: Torneio) {
+        this.id= torneio.id;
+        this.titulo = torneio.titulo;
+        this.status = torneio.status;
     }
 }
 

@@ -32,7 +32,7 @@ async function seed() {
         { nick: 'eva', trofeus: 14000, deck: Deck.LOG_BAIT },
         { nick: 'felipe006', trofeus: 6100, deck: Deck.FIRE_BAIT },
         { nick: 'gabizinha', trofeus: 5600, deck: Deck.BRIDGE_SPAM },
-        { nick: 'goblin_maluco', trofeus: 1200, deck: Deck.SPLASH_HARD },
+        { nick: 'goblin_maluco', trofeus: 8200, deck: Deck.SPLASH_HARD },
         { nick: 'irisaldo', trofeus: 10000, deck: Deck.CONTROL },
         { nick: 'carro_com_som', trofeus: 8300, deck: Deck.HYPER_OFFENSE },
     ]);
