@@ -114,7 +114,6 @@ Ao enviar uma requisição para cadastrar (`POST /jogadores`) ou atualizar (`PAT
 | `GET` | `/jogadores/:id` | Busca os detalhes de um jogador |
 | `POST` | `/jogadores` | Cadastra um novo jogador (`nick`, `trofeus`, `deck`) |
 | `PATCH` | `/jogadores/atualizar/:id` | Atualiza dados do jogador (bloqueado se estiver em torneio) |
-| `DELETE` | `/jogadores/:id` | Remove um jogador (bloqueado se estiver em torneio) |
 
 ### Partidas (`/partidas`)
 
